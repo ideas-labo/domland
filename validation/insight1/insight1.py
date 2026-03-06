@@ -9,20 +9,22 @@ from typing import Dict
 RESULTS_DIR = Path("results")
 SAVE_DIR = Path("insight1_visualization")
 SUMMARY_DIR = SAVE_DIR / "aggregation"
-BUDGET = 1000
+BUDGET = 500
 
-# SELECTED_ALGORITHMS = ["HC", "HC_option"]
+# SELECTED_ALGORITHMS = ["HC", "HC_option", "HC_option_anova"]
 #
 # DISPLAY_NAMES = {
 #     "HC":        "Vanilla HC",
-#     "HC_option": "Priority HC",
+#     "HC_option": "Priority HC (Ruggedness)",
+#     "HC_option_anova": "Priority HC (ANOVA)",
 # }
 
-SELECTED_ALGORITHMS = ["GA", "GA_option"]
+SELECTED_ALGORITHMS = ["GA", "GA_option", "GA_option_anova"]
 
 DISPLAY_NAMES = {
     "GA":        "Vanilla GA",
-    "GA_option": "Priority GA",
+    "GA_option": "Priority GA (Ruggedness)",
+    "GA_option_anova": "Priority GA (ANOVA)",
 }
 
 
@@ -67,6 +69,8 @@ for algorithm in SELECTED_ALGORITHMS:
         for workload, y_opt in workloads.items():
             if algorithm == "GA":
                 prefix = f"{algorithm}_pop20_{system}_{workload}_i"
+            elif algorithm == "GA_option_anova":
+                prefix = f"{algorithm}_pop20_{system}_{workload}_i"
             elif algorithm == "GA_option":
                 prefix = f"{algorithm}_pop20_{system}_{workload}_i"
             else:
@@ -100,8 +104,8 @@ plt.rcParams.update({
 
 cmap = plt.get_cmap("tab10")
 COLORS = [cmap(i) for i in range(len(SELECTED_ALGORITHMS))]
-LINESTYLES = ["-", "-"]
-MARKERS = ["o", "*"]
+LINESTYLES = ["-", "-", "-"]
+MARKERS = ["o", "*", "s"]
 
 # ----------------------------------------------------------------------------
 #  Part 1 – per‑workload plots (original behaviour)
